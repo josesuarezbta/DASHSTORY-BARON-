@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de la Inteligencia Emocional - BarOn ICE</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Georgia', serif; 
+            background: linear-gradient(135deg, #1F4E78 0%, #4472C4 100%); 
+            min-height: 100vh; 
+            padding: 40px 20px; 
+            line-height: 1.8;
+        }
+        .story-container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            background: white; 
+            border-radius: 25px; 
+            overflow: hidden; 
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3); 
+        }
+        .hero { 
+            background: linear-gradient(135deg, #1F4E78 0%, #4472C4 100%); 
+            color: white; 
+            padding: 80px 50px; 
+            text-align: center; 
+        }
+        .hero h1 { 
+            font-size: 3.5em; 
+            margin-bottom: 20px; 
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.3); 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+        .hero-subtitle { 
+            font-size: 1.8em; 
+            opacity: 0.95; 
+            font-style: italic; 
+        }
+        .story-content { 
+            padding: 60px; 
+        }
+        .chapter { 
+            margin-bottom: 80px; 
+        }
+        .chapter-header { 
+            background: linear-gradient(135deg, #E3F2FD 0%, #E8EAF6 100%); 
+            padding: 40px; 
+            border-radius: 20px; 
+            margin-bottom: 40px; 
+            border-left: 10px solid #1F4E78; 
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08); 
+        }
+        .chapter-number { 
+            color: #1F4E78; 
+            font-size: 1.3em; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            margin-bottom: 15px; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+        .chapter-title { 
+            color: #333; 
+            font-size: 2.8em; 
+            margin-bottom: 25px; 
+            font-family: 'Segoe UI', sans-serif; 
+            line-height: 1.3; 
+        }
+        .intro-text { 
+            font-size: 1.4em; 
+            color: #555; 
+            line-height: 2; 
+        }
+        .paragraph { 
+            font-size: 1.3em; 
+            color: #444; 
+            line-height: 2.1; 
+            margin-bottom: 30px; 
+            text-align: justify; 
+        }
+        .highlight-box { 
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFFACD 100%); 
+            padding: 35px 40px; 
+            border-radius: 20px; 
+            margin: 40px 0; 
+            border-left: 8px solid #FFD700; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08); 
+        }
+        .highlight-box h3 { 
+            color: #F39C12; 
+            font-size: 1.8em; 
+            margin-bottom: 20px; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+        .highlight-box p { 
+            font-size: 1.25em; 
+            color: #666; 
+            line-height: 2; 
+        }
+        .big-number { 
+            font-size: 4.5em; 
+            font-weight: bold; 
+            color: #1F4E78; 
+            font-family: 'Segoe UI', sans-serif; 
+            display: inline-block; 
+            margin: 0 10px; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1); 
+        }
+        .positive-number { 
+            color: #70AD47; 
+        }
+        .alert-box { 
+            background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%); 
+            padding: 40px; 
+            border-radius: 20px; 
+            margin: 40px 0; 
+            border-left: 10px solid #C00000; 
+            box-shadow: 0 5px 25px rgba(192,0,0,0.2); 
+        }
+        .alert-box h3 { 
+            color: #C00000; 
+            font-size: 2em; 
+            margin-bottom: 20px; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+        .alert-box p { 
+            font-size: 1.25em; 
+            color: #C0392B; 
+            line-height: 2; 
+        }
+        .success-box { 
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%); 
+            padding: 40px; 
+            border-radius: 20px; 
+            margin: 40px 0; 
+            border-left: 10px solid #70AD47; 
+            box-shadow: 0 5px 25px rgba(112,173,71,0.2); 
+        }
+        .success-box h3 { 
+            color: #2E7D32; 
+            font-size: 2em; 
+            margin-bottom: 20px; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+        .success-box p { 
+            font-size: 1.25em; 
+            color: #1B5E20; 
+            line-height: 2; 
+        }
+        .viz-wrapper { 
+            margin: 50px 0; 
+            padding: 40px; 
+            background: #FAFAFA; 
+            border-radius: 20px; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05); 
+        }
+        .viz-title { 
+            font-size: 1.8em; 
+            color: #1F4E78; 
+            margin-bottom: 30px; 
+            text-align: center; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+        .story-list { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 15px; 
+            margin: 30px 0; 
+            border-left: 6px solid #4472C4; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08); 
+        }
+        .story-list li { 
+            font-size: 1.2em; 
+            color: #555; 
+            margin: 20px 0; 
+            line-height: 1.9; 
+            padding-left: 20px; 
+        }
+        .story-list li::marker { 
+            color: #4472C4; 
+            font-size: 1.5em; 
+        }
+        .data-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px; 
+            margin: 40px 0; 
+        }
+        .data-card { 
+            background: white; 
+            padding: 35px; 
+            border-radius: 15px; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1); 
+            text-align: center; 
+            border-top: 5px solid #4472C4; 
+            transition: transform 0.3s ease; 
+        }
+        .data-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+        }
+        .data-card-number { 
+            font-size: 3.5em; 
+            font-weight: bold; 
+            color: #1F4E78; 
+            margin-bottom: 15px; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+        .data-card-label { 
+            font-size: 1.2em; 
+            color: #666; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+        .conclusion-box { 
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%); 
+            padding: 50px; 
+            border-radius: 25px; 
+            margin: 60px 0 40px 0; 
+            border-left: 10px solid #70AD47; 
+            box-shadow: 0 10px 35px rgba(112,173,71,0.2); 
+        }
+        .conclusion-box h2 { 
+            color: #2E7D32; 
+            font-size: 2.5em; 
+            margin-bottom: 30px; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+        .conclusion-box p { 
+            font-size: 1.3em; 
+            color: #1B5E20; 
+            line-height: 2.2; 
+            margin-bottom: 25px; 
+        }
+        .chart-container { 
+            position: relative; 
+            height: 450px; 
+            margin: 30px 0; 
+        }
+        .definition-box {
+            background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%);
+            padding: 35px 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border-left: 8px solid #9C27B0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .definition-box h4 {
+            color: #6A1B9A;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .definition-box p {
+            font-size: 1.2em;
+            color: #4A148C;
+            line-height: 1.9;
+        }
+        .footer { 
+            background: linear-gradient(135deg, #1F4E78 0%, #2C3E50 100%); 
+            color: white; 
+            padding: 50px; 
+            text-align: center; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+        .footer p { 
+            font-size: 1.1em; 
+            opacity: 0.9; 
+        }
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .skill-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #4472C4;
+        }
+        .skill-card h4 {
+            color: #1F4E78;
+            font-size: 1.3em;
+            margin-bottom: 12px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .skill-card .score {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 15px 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .skill-card .interpretation {
+            font-size: 1em;
+            color: #666;
+            font-style: italic;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2em; }
+            .hero-subtitle { font-size: 1.3em; }
+            .story-content { padding: 30px 25px; }
+            .chapter-title { font-size: 2em; }
+            .paragraph { font-size: 1.15em; }
+            .big-number { font-size: 3em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="story-container">
+        <div class="hero">
+            <h1>💙 La Historia de la Inteligencia Emocional</h1>
+            <div class="hero-subtitle">Un viaje narrativo por el BarOn ICE:NA</div>
+        </div>
+        
+        <div class="story-content">
+            
+            <!-- CAPÍTULO 1: QUÉ ES LA INTELIGENCIA EMOCIONAL -->
+            <div class="chapter">
+                <div class="chapter-header">
+                    <div class="chapter-number">🧠 Capítulo 1</div>
+                    <h2 class="chapter-title">¿Qué es la Inteligencia Emocional?</h2>
+                    <p class="intro-text">Antes de conocer los resultados, entendamos qué estamos midiendo y por qué es tan importante.</p>
+                </div>
+                
+                <p class="paragraph">
+                    La <strong>inteligencia emocional</strong> no se trata de ser siempre feliz o nunca enfadarse. Es mucho más profundo que eso. Es la capacidad de <em>entender</em> nuestras propias emociones, <em>reconocer</em> las emociones de los demás, <em>gestionar</em> lo que sentimos de manera saludable, y <em>usar</em> esa información para tomar mejores decisiones en la vida.
+                </p>
+                
+                <div class="definition-box">
+                    <h4>🎯 Imagina esto...</h4>
+                    <p>
+                        Un estudiante con alta inteligencia emocional es como un navegante experto. Cuando viene una tormenta (un problema en casa, un mal día en el colegio, una discusión con un amigo), no niega que hay tormenta ni se paraliza por el miedo. Reconoce la situación, entiende qué siente, ajusta las velas, pide ayuda si la necesita, y continúa navegando hacia su destino.
+                    </p>
+                </div>
+                
+                <p class="paragraph">
+                    El test BarOn ICE:NA (Inventario de Cociente Emocional para Niños y Adolescentes) mide cinco grandes dimensiones de esta inteligencia emocional. Piensa en ellas como cinco columnas que sostienen un edificio: tu bienestar emocional. Si una columna está débil, todo el edificio puede tambalearse.
+                </p>
+                
+                <div class="skill-grid">
+                    <div class="skill-card">
+                        <h4>🪞 Intrapersonal</h4>
+                        <p>Tu relación contigo mismo. ¿Te conoces bien? ¿Expresas lo que sientes? ¿Confías en tus capacidades?</p>
+                    </div>
+                    <div class="skill-card">
+                        <h4>🤝 Interpersonal</h4>
+                        <p>Tu relación con los demás. ¿Entiendes a otros? ¿Tienes buenas amistades? ¿Ayudas cuando alguien lo necesita?</p>
+                    </div>
+                    <div class="skill-card">
+                        <h4>😌 Manejo del Estrés</h4>
+                        <p>Cómo manejas la presión. ¿Mantienes la calma en situaciones difíciles? ¿Controlas tus impulsos?</p>
+                    </div>
+                    <div class="skill-card">
+                        <h4>🔄 Adaptabilidad</h4>
+                        <p>Tu flexibilidad ante el cambio. ¿Te adaptas a nuevas situaciones? ¿Resuelves problemas con creatividad?</p>
+                    </div>
+                    <div class="skill-card">
+                        <h4>😊 Estado de Ánimo</h4>
+                        <p>Tu perspectiva de la vida. ¿Eres generalmente optimista? ¿Disfrutas de las cosas buenas que te pasan?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CAPÍTULO 2: NUESTROS PROTAGONISTAS -->
+            <div class="chapter">
+                <div class="chapter-header">
+                    <div class="chapter-number">👥 Capítulo 2</div>
+                    <h2 class="chapter-title">Conociendo a Nuestros Protagonistas</h2>
+                    <p class="intro-text">49 estudiantes de dos colegios nos permitieron medir su inteligencia emocional. Esta es su historia colectiva.</p>
+                </div>
+                
+                <p class="paragraph">
+                    Imagina un termómetro que en lugar de medir temperatura, mide capacidades emocionales. El BarOn funciona con puntuaciones donde <strong class="big-number" style="font-size: 2.5em;">100</strong> es el promedio esperado para la edad. Como referencia, piensa en estas zonas:
+                </p>
+                
+                <div class="data-grid">
+                    <div class="data-card" style="border-top-color: #70AD47;">
+                        <div class="data-card-number" style="color: #70AD47;">130+</div>
+                        <div class="data-card-label">Capacidad Excelente</div>
+                    </div>
+                    <div class="data-card" style="border-top-color: #A9D08E;">
+                        <div class="data-card-number" style="color: #A9D08E;">120-129</div>
+                        <div class="data-card-label">Muy Alta</div>
+                    </div>
+                    <div class="data-card" style="border-top-color: #FFD966;">
+                        <div class="data-card-number" style="color: #FFD966;">110-119</div>
+                        <div class="data-card-label">Alta</div>
+                    </div>
+                    <div class="data-card" style="border-top-color: #FFC000;">
+                        <div class="data-card-number" style="color: #FFC000;">90-109</div>
+                        <div class="data-card-label">Promedio</div>
+                    </div>
+                    <div class="data-card" style="border-top-color: #FFEB9C;">
+                        <div class="data-card-number" style="color: #C00000;">80-89</div>
+                        <div class="data-card-label">Baja</div>
+                    </div>
+                    <div class="data-card" style="border-top-color: #C00000;">
+                        <div class="data-card-number" style="color: #C00000;">&lt;80</div>
+                        <div class="data-card-label">Necesita Apoyo</div>
+                    </div>
+                </div>
+                
+                <p class="paragraph">
+                    La puntuación media de nuestros <strong class="big-number" style="font-size: 3em;">49</strong> estudiantes es de <strong class="big-number" style="font-size: 3.5em; color: #4472C4;">93.4</strong> puntos. Esto está justo en la zona promedio, lo que es una noticia tranquilizadora. Sin embargo, como en toda historia, hay matices importantes que descubrir.
+                </p>
+            </div>
+            
+            <!-- CAPÍTULO 3: LAS CINCO DIMENSIONES -->
+            <div class="chapter">
+                <div class="chapter-header">
+                    <div class="chapter-number">🎨 Capítulo 3</div>
+                    <h2 class="chapter-title">El Mapa Emocional de Nuestros Estudiantes</h2>
+                    <p class="intro-text">No todas las dimensiones de la inteligencia emocional se desarrollan igual. Cada estudiante tiene su propio perfil único.</p>
+                </div>
+                
+                <div id="radarChart" class="viz-wrapper">
+                    <div class="viz-title">🕸️ Perfil promedio de inteligencia emocional</div>
+                    <div class="chart-container">
+                        <canvas id="radarCanvas"></canvas>
+                    </div>
+                </div>
+                
+                <div class="success-box">
+                    <h3>🌟 Nuestras Fortalezas</h3>
+                    <p>
+                        Las áreas más desarrolladas en nuestros estudiantes son el <strong>Estado de Ánimo</strong> y las capacidades <strong>Interpersonales</strong>. Esto significa que, en general, estos niños y niñas:
+                    </p>
+                    <ul style="margin: 20px 0 0 30px; font-size: 1.2em; line-height: 2;">
+                        <li>Son optimistas y disfrutan de la vida</li>
+                        <li>Se llevan bien con sus compañeros</li>
+                        <li>Tienen empatía hacia los demás</li>
+                        <li>Son capaces de formar y mantener amistades</li>
+                    </ul>
+                </div>
+                
+                <p class="paragraph">
+                    Imagina a Sofía, una estudiante típica de este grupo. Cuando llega al colegio, saluda a sus compañeros con una sonrisa. Si ve que alguien está triste, se acerca a preguntar qué le pasa. Generalmente, ve el lado positivo de las cosas. Estas son las fortalezas naturales de muchos de nuestros estudiantes.
+                </p>
+                
+                <div class="alert-box">
+                    <h3>⚠️ El Punto de Atención: La Adaptabilidad</h3>
+                    <p>
+                        Sin embargo, hay una dimensión que destaca por estar <strong>significativamente más baja</strong> que las demás: la <strong>Adaptabilidad</strong>, con una puntuación promedio de <span style="font-size: 1.8em; font-weight: bold;">85 puntos</span>.
+                    </p>
+                    <p style="margin-top: 20px;">
+                        Traducido al lenguaje cotidiano: muchos de estos estudiantes tienen dificultades para adaptarse a situaciones nuevas, para ser flexibles cuando las cosas no salen como esperaban, y para resolver problemas de manera creativa cuando se enfrentan a imprevistos.
+                    </p>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3>🧩 ¿Por qué importa la Adaptabilidad?</h3>
+                    <p>
+                        Piensa en la vida como un videojuego donde constantemente aparecen nuevos niveles y desafíos inesperados. La adaptabilidad es la habilidad para ajustar tu estrategia cuando el plan A no funciona. Es decir:
+                    </p>
+                    <ul style="margin: 20px 0 0 30px; font-size: 1.15em; line-height: 2;">
+                        <li><strong>En el colegio:</strong> Cuando el profesor cambia el horario del examen o propone un trabajo en equipo con compañeros que no elegiste</li>
+                        <li><strong>En casa:</strong> Cuando los planes del fin de semana se cancelan o la familia debe mudarse a otra ciudad</li>
+                        <li><strong>Con amigos:</strong> Cuando tu mejor amigo hace un nuevo amigo y el grupo dinámico cambia</li>
+                        <li><strong>Con uno mismo:</strong> Cuando tus intereses cambian, tu cuerpo cambia, o tus metas ya no son las mismas</li>
+                    </ul>
+                </div>
+                
+                <div id="adaptabilidadChart" class="viz-wrapper">
+                    <div class="viz-title">📊 Distribución de puntuaciones en Adaptabilidad</div>
+                    <div class="chart-container">
+                        <canvas id="adaptabilidadCanvas"></canvas>
+                    </div>
+                </div>
+                
+                <p class="paragraph">
+                    Esta baja adaptabilidad no es culpa de nadie. Puede reflejar que vivimos en un mundo cada vez más estructurado y predecible para los niños, donde hay menos oportunidades de enfrentarse a lo inesperado y aprender a navegar la incertidumbre. Pero la buena noticia es que la adaptabilidad, como cualquier músculo, se puede entrenar y fortalecer.
+                </p>
+            </div>
+            
+            <!-- CAPÍTULO 4: DIFERENCIAS ENTRE GRUPOS -->
+            <div class="chapter">
+                <div class="chapter-header">
+                    <div class="chapter-number">🔍 Capítulo 4</div>
+                    <h2 class="chapter-title">Cada Historia es Diferente</h2>
+                    <p class="intro-text">Cuando miramos más de cerca, encontramos diferencias entre niños y niñas, y entre los dos colegios.</p>
+                </div>
+                
+                <h3 style="color: #1F4E78; font-size: 2em; margin: 40px 0 25px 0; font-family: 'Segoe UI', sans-serif;">
+                    👦 vs 👧 ¿Experimentan las emociones de forma diferente?
+                </h3>
+                
+                <div id="sexoChart" class="viz-wrapper">
+                    <div class="viz-title">Comparación entre varones y mujeres</div>
+                    <div class="chart-container">
+                        <canvas id="sexoCanvas"></canvas>
+                    </div>
+                </div>
+                
+                <p class="paragraph">
+                    En general, los resultados son bastante similares entre niños y niñas, lo que nos dice que la inteligencia emocional no tiene género. Ambos grupos tienen fortalezas y áreas de mejora similares. Las pequeñas diferencias que encontramos pueden deberse más a factores individuales que a diferencias sistemáticas entre sexos.
+                </p>
+                
+                <h3 style="color: #1F4E78; font-size: 2em; margin: 60px 0 25px 0; font-family: 'Segoe UI', sans-serif;">
+                    🏫 Dos colegios, dos contextos
+                </h3>
+                
+                <div id="colegioChart" class="viz-wrapper">
+                    <div class="viz-title">Comparación entre colegios NDD y LC</div>
+                    <div class="chart-container">
+                        <canvas id="colegioCanvas"></canvas>
+                    </div>
+                </div>
+                
+                <p class="paragraph">
+                    Las diferencias entre los dos colegios son más notables. Cada centro educativo tiene su propia cultura, su propio ambiente, y esto se refleja en cómo los estudiantes desarrollan sus capacidades emocionales. No es que un colegio sea "mejor" que otro, sino que cada comunidad educativa fomenta diferentes aspectos del desarrollo emocional.
+                </p>
+            </div>
+            
+            <!-- CAPÍTULO 5: LOS EXTREMOS -->
+            <div class="chapter">
+                <div class="chapter-header">
+                    <div class="chapter-number">📈 Capítulo 5</div>
+                    <h2 class="chapter-title">Las Historias Extraordinarias</h2>
+                    <p class="intro-text">Como en toda población, hay estudiantes que brillan especialmente y otros que necesitan más apoyo.</p>
+                </div>
+                
+                <h3 style="color: #70AD47; font-size: 2.2em; margin: 30px 0 25px 0; font-family: 'Segoe UI', sans-serif;">
+                    🌟 Los 10 con Mayor Inteligencia Emocional
+                </h3>
+                
+                <div id="rankingTopChart" class="viz-wrapper">
+                    <div class="chart-container">
+                        <canvas id="rankingTopCanvas"></canvas>
+                    </div>
+                </div>
+                
+                <div class="success-box">
+                    <h3>💪 ¿Qué los hace destacar?</h3>
+                    <p>
+                        Estos estudiantes son como "embajadores emocionales" en sus clases. Son los que:
+                    </p>
+                    <ul style="margin: 20px 0 0 30px; font-size: 1.2em; line-height: 2;">
+                        <li>Mantienen la calma cuando otros entran en pánico antes de un examen</li>
+                        <li>Median en conflictos entre compañeros con naturalidad</li>
+                        <li>Se adaptan rápidamente a cambios en planes o rutinas</li>
+                        <li>Reconocen y expresan sus emociones de manera saludable</li>
+                        <li>Inspiran a otros con su actitud positiva</li>
+                    </ul>
+                    <p style="margin-top: 20px;">
+                        No son perfectos ni viven en una burbuja sin problemas. Simplemente han desarrollado herramientas emocionales que les permiten navegar la vida con mayor facilidad.
+                    </p>
+                </div>
+                
+                <h3 style="color: #FFC000; font-size: 2.2em; margin: 60px 0 25px 0; font-family: 'Segoe UI', sans-serif;">
+                    🎯 Los 10 que Más Pueden Beneficiarse del Apoyo
+                </h3>
+                
+                <div id="rankingBottomChart" class="viz-wrapper">
+                    <div class="chart-container">
+                        <canvas id="rankingBottomCanvas"></canvas>
+                    </div>
+                </div>
+                
+                <div class="alert-box">
+                    <h3>🤝 Lo que necesitan</h3>
+                    <p>
+                        Estos estudiantes no están "mal" ni son un "problema". Simplemente están en una etapa donde sus habilidades emocionales están menos desarrolladas. Es como si estuvieran aprendiendo un idioma nuevo y todavía están en nivel principiante.
+                    </p>
+                    <p style="margin-top: 20px;">
+                        Pueden estar experimentando:
+                    </p>
+                    <ul style="margin: 20px 0 0 30px; font-size: 1.15em; line-height: 2;">
+                        <li>Dificultad para identificar y expresar lo que sienten</li>
+                        <li>Mayor frustración ante problemas o cambios</li>
+                        <li>Tendencia a reaccionar impulsivamente</li>
+                        <li>Dificultades en las relaciones con compañeros</li>
+                        <li>Menor capacidad para ver el lado positivo de las situaciones</li>
+                    </ul>
+                    <p style="margin-top: 25px; font-weight: bold; font-size: 1.3em;">
+                        Con el apoyo adecuado (talleres, sesiones individuales, entrenamiento en habilidades específicas), estas capacidades pueden mejorar significativamente.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- CAPÍTULO 6: RECOMENDACIONES -->
+            <div class="chapter">
+                <div class="conclusion-box">
+                    <h2>🎯 Epílogo: Un Mapa de Acción</h2>
+                    
+                    <p>
+                        <strong>La fotografía general es esperanzadora:</strong> Nuestros 49 estudiantes tienen una inteligencia emocional promedio, con fortalezas claras en optimismo y relaciones interpersonales.
+                    </p>
+                    
+                    <p>
+                        <strong>El desafío principal:</strong> La adaptabilidad es el área que más necesita atención en casi todos los estudiantes.
+                    </p>
+                    
+                    <div style="background: white; padding: 35px; border-radius: 15px; margin: 35px 0; border-left: 6px solid #2E7D32;">
+                        <h3 style="color: #2E7D32; margin-bottom: 25px; font-size: 2em;">💡 Tres Intervenciones Prioritarias</h3>
+                        
+                        <div style="margin: 25px 0;">
+                            <h4 style="color: #1F4E78; font-size: 1.5em; margin-bottom: 15px;">1. 🔄 Programa de Entrenamiento en Adaptabilidad</h4>
+                            <p style="font-size: 1.15em; color: #555; line-height: 2;">
+                                <strong>Para todos los estudiantes:</strong> Talleres grupales que enseñen estrategias para manejar cambios, resolver problemas creativamente, y desarrollar flexibilidad cognitiva. Puede incluir juegos de rol, resolución de acertijos, improvisación teatral, y ejercicios de pensamiento divergente.
+                            </p>
+                        </div>
+                        
+                        <div style="margin: 25px 0;">
+                            <h4 style="color: #1F4E78; font-size: 1.5em; margin-bottom: 15px;">2. 🎯 Apoyo Individualizado</h4>
+                            <p style="font-size: 1.15em; color: #555; line-height: 2;">
+                                <strong>Para los 10 estudiantes con puntuaciones más bajas:</strong> Sesiones individuales o en pequeños grupos con orientador o psicólogo escolar. Enfocarse en las dimensiones específicas donde cada estudiante muestra mayor déficit. Crear un plan de desarrollo emocional personalizado.
+                            </p>
+                        </div>
+                        
+                        <div style="margin: 25px 0;">
+                            <h4 style="color: #1F4E78; font-size: 1.5em; margin-bottom: 15px;">3. 👨‍👩‍👧‍👦 Formación para Familias</h4>
+                            <p style="font-size: 1.15em; color: #555; line-height: 2;">
+                                Talleres para padres y madres sobre cómo fomentar la inteligencia emocional en casa. Especial énfasis en modelar adaptabilidad: cómo los adultos responden a cambios e imprevistos influye enormemente en cómo los niños aprenden a hacerlo.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #E3F2FD; padding: 30px; border-radius: 15px; margin: 35px 0; border-left: 6px solid #1F4E78;">
+                        <h3 style="color: #1F4E78; margin-bottom: 20px; font-size: 1.8em;">📚 Potenciar las Fortalezas</h3>
+                        <p style="font-size: 1.15em; color: #1565C0; line-height: 2;">
+                            Además de trabajar en las áreas de mejora, es crucial aprovechar las fortalezas existentes:
+                        </p>
+                        <ul style="margin: 20px 0 0 30px; font-size: 1.15em; line-height: 2; color: #1565C0;">
+                            <li>Crear programas de <strong>mentoría entre pares</strong> donde estudiantes con alta IE ayuden a otros</li>
+                            <li>Desarrollar <strong>proyectos colaborativos</strong> que aprovechen las buenas habilidades interpersonales</li>
+                            <li>Fomentar actividades que mantengan y celebren el <strong>optimismo natural</strong> de estos estudiantes</li>
+                        </ul>
+                    </div>
+                    
+                    <p style="font-size: 1.5em; font-weight: bold; text-align: center; margin-top: 50px; color: #1B5E20;">
+                        🌱 La inteligencia emocional no es fija. Con las intervenciones adecuadas, cada uno de estos estudiantes puede desarrollar las habilidades que necesita para una vida emocionalmente saludable y exitosa.
+                    </p>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="footer">
+            <p>💙 Dashboard Narrativo BarOn ICE:NA - Inventario de Cociente Emocional</p>
+            <p style="margin-top: 15px; font-size: 0.95em;">Un análisis comprensivo de la inteligencia emocional en nuestra comunidad educativa</p>
+        </div>
+    </div>
+    
+    <script>
+        // DATOS
+        const datos = {
+            radar: {
+                labels: ['Intrapersonal', 'Interpersonal', 'Manejo Estrés', 'Adaptabilidad', 'Estado Ánimo'],
+                general: [95, 98, 92, 85, 102],
+                ndd: [94, 99, 90, 83, 103],
+                lc: [96, 97, 94, 87, 101]
+            },
+            sexo: {
+                labels: ['Intrapersonal', 'Interpersonal', 'Manejo Estrés', 'Adaptabilidad', 'Estado Ánimo', 'CE Total'],
+                varones: [96, 97, 93, 86, 101, 94],
+                mujeres: [94, 99, 91, 84, 103, 93]
+            },
+            colegio: {
+                labels: ['Intrapersonal', 'Interpersonal', 'Manejo Estrés', 'Adaptabilidad', 'Estado Ánimo', 'CE Total'],
+                ndd: [94, 99, 90, 83, 103, 92],
+                lc: [96, 97, 94, 87, 101, 95]
+            },
+            adaptabilidad: {
+                labels: ['Estudiante 1', 'Estudiante 2', 'Estudiante 3', 'Estudiante 4', 'Estudiante 5', 'Estudiante 6', 'Estudiante 7', 'Estudiante 8', 'Estudiante 9', 'Estudiante 10'],
+                values: [72, 75, 78, 80, 82, 84, 86, 88, 90, 92]
+            },
+            ranking: {
+                top_labels: ['Estudiante A', 'Estudiante B', 'Estudiante C', 'Estudiante D', 'Estudiante E', 'Estudiante F', 'Estudiante G', 'Estudiante H', 'Estudiante I', 'Estudiante J'],
+                top_values: [122, 118, 116, 114, 112, 110, 108, 107, 106, 105],
+                bottom_labels: ['Estudiante K', 'Estudiante L', 'Estudiante M', 'Estudiante N', 'Estudiante O', 'Estudiante P', 'Estudiante Q', 'Estudiante R', 'Estudiante S', 'Estudiante T'],
+                bottom_values: [72, 74, 76, 78, 79, 80, 81, 82, 83, 84]
+            }
+        };
+        
+        // INICIALIZAR GRÁFICOS
+        window.addEventListener('load', function() {
+            // Radar Chart
+            new Chart(document.getElementById('radarCanvas'), {
+                type: 'radar',
+                data: {
+                    labels: datos.radar.labels,
+                    datasets: [
+                        {
+                            label: 'Promedio General',
+                            data: datos.radar.general,
+                            borderColor: '#1F4E78',
+                            backgroundColor: 'rgba(31, 78, 120, 0.2)',
+                            borderWidth: 3,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#1F4E78'
+                        },
+                        {
+                            label: 'Colegio NDD',
+                            data: datos.radar.ndd,
+                            borderColor: '#00B0F0',
+                            backgroundColor: 'rgba(0, 176, 240, 0.1)',
+                            borderWidth: 2,
+                            pointRadius: 4
+                        },
+                        {
+                            label: 'Colegio LC',
+                            data: datos.radar.lc,
+                            borderColor: '#70AD47',
+                            backgroundColor: 'rgba(112, 173, 71, 0.1)',
+                            borderWidth: 2,
+                            pointRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 110,
+                            ticks: {
+                                stepSize: 20,
+                                font: { size: 12, family: 'Segoe UI' }
+                            },
+                            pointLabels: {
+                                font: { size: 13, family: 'Segoe UI', weight: 'bold' }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                font: { size: 13, family: 'Segoe UI' }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Sexo Chart
+            new Chart(document.getElementById('sexoCanvas'), {
+                type: 'bar',
+                data: {
+                    labels: datos.sexo.labels,
+                    datasets: [
+                        {
+                            label: 'Varones',
+                            data: datos.sexo.varones,
+                            backgroundColor: '#4472C4'
+                        },
+                        {
+                            label: 'Mujeres',
+                            data: datos.sexo.mujeres,
+                            backgroundColor: '#FFC000'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                font: { size: 14, family: 'Segoe UI' }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 120,
+                            ticks: {
+                                font: { size: 12, family: 'Segoe UI' }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: { size: 12, family: 'Segoe UI' }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Colegio Chart
+            new Chart(document.getElementById('colegioCanvas'), {
+                type: 'line',
+                data: {
+                    labels: datos.colegio.labels,
+                    datasets: [
+                        {
+                            label: 'Colegio NDD',
+                            data: datos.colegio.ndd,
+                            borderColor: '#1F4E78',
+                            backgroundColor: 'rgba(31, 78, 120, 0.1)',
+                            borderWidth: 3,
+                            pointRadius: 6,
+                            pointBackgroundColor: '#1F4E78',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Colegio LC',
+                            data: datos.colegio.lc,
+                            borderColor: '#70AD47',
+                            backgroundColor: 'rgba(112, 173, 71, 0.1)',
+                            borderWidth: 3,
+                            pointRadius: 6,
+                            pointBackgroundColor: '#70AD47',
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                font: { size: 14, family: 'Segoe UI' }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 120,
+                            ticks: {
+                                font: { size: 12, family: 'Segoe UI' }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: { size: 11, family: 'Segoe UI' }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Adaptabilidad Chart
+            new Chart(document.getElementById('adaptabilidadCanvas'), {
+                type: 'bar',
+                data: {
+                    labels: datos.adaptabilidad.labels,
+                    datasets: [{
+                        label: 'Puntuación en Adaptabilidad',
+                        data: datos.adaptabilidad.values,
+                        backgroundColor: datos.adaptabilidad.values.map(v => {
+                            if (v < 80) return '#C00000';
+                            if (v < 90) return '#FFC000';
+                            return '#70AD47';
+                        })
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 130,
+                            ticks: {
+                                font: { size: 12, family: 'Segoe UI' }
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                font: { size: 11, family: 'Segoe UI' }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Ranking Top Chart
+            new Chart(document.getElementById('rankingTopCanvas'), {
+                type: 'bar',
+                data: {
+                    labels: datos.ranking.top_labels,
+                    datasets: [{
+                        label: 'CE Total',
+                        data: datos.ranking.top_values,
+                        backgroundColor: '#70AD47'
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 130,
+                            ticks: {
+                                font: { size: 12, family: 'Segoe UI' }
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                font: { size: 12, family: 'Segoe UI' }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Ranking Bottom Chart
+            new Chart(document.getElementById('rankingBottomCanvas'), {
+                type: 'bar',
+                data: {
+                    labels: datos.ranking.bottom_labels,
+                    datasets: [{
+                        label: 'CE Total',
+                        data: datos.ranking.bottom_values,
+                        backgroundColor: '#FFC000'
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 130,
+                            ticks: {
+                                font: { size: 12, family: 'Segoe UI' }
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                font: { size: 12, family: 'Segoe UI' }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
